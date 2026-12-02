@@ -1,10 +1,9 @@
 class Solution {
     public int[] rearrangeArray(int[] nums) {
-        int n=nums.length;
-        int[] ans = new int[n];
+        int[] ans = new int[nums.length];
         int a=0;
         int b=1;
-        for(int i=0;i<n;i++){
+        for(int i=0;i<nums.length;i++){
             if(nums[i]>0){
                 ans[a]=nums[i];
                 a+=2;
