@@ -6,8 +6,8 @@ class Solution {
             if(map.containsKey(x)) map.put(x,map.get(x)+1);
             else map.put(x,1);
         }
-        for(int x : nums){
-            if(map.get(x)%k==0) ans+=x;
+        for(int x : map.keySet()){
+            if(map.get(x)%k==0) ans+=x*map.get(x);
         }
         return ans;
     }
