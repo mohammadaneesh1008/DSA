@@ -1,16 +1,14 @@
 class Solution {
     public int secondHighest(String s) {
-        PriorityQueue<Integer> pq = new PriorityQueue<>();
+        int[] arr = new int[10];
         for(char ch : s.toCharArray()){
-            if((int)(ch)>=48 && (int)(ch)<=57){
-                if(!pq.contains(ch-'0')) pq.add(ch-'0');
-                if(pq.size()>2) pq.remove();
-            }
+            if((int)(ch)>=48 && (int)(ch)<=57) arr[ch-'0']++;
         }
-        if(pq.size()<=1) return -1;
-        int a=pq.remove();
-        int b=pq.remove();
-        if(a==b) return -1;
-        return a;
+        int i=9;
+        while(i>=0 && arr[i]==0) i--;
+        if(i==-1) return i;
+        int j=i-1;
+        while(j>=0 && arr[j]==0) j--;
+        return j;
     }
 }
